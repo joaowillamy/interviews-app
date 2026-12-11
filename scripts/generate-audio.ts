@@ -36,6 +36,7 @@ for (const q of questions) {
 for (const item of pastTenseItems) {
   const dir = join('public', 'audio', item.id)
   await mkdir(dir, { recursive: true })
+  await synth(item.verb, join(dir, 'verb.mp3'))
   await synth(item.question, join(dir, 'question.mp3'))
   await synth(item.answer, join(dir, 'answer.mp3'))
   if (item.answerLong) {

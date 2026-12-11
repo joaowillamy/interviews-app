@@ -45,6 +45,7 @@ export function PastTenseCard({ item, n }: Props) {
         <span className="pt-n">{n}.</span>
         <span className="pt-verb">{item.verb}</span>
         <span className="chip">{item.sound}</span>
+        <AudioButton src={audioUrl(item.id, 'verb')} label="Ouvir verbo" />
       </div>
 
       {/* Question row */}
