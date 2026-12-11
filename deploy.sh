@@ -2,7 +2,7 @@
 set -euo pipefail
 
 BUCKET="bia-bucket-s3-will"
-REGION="us-east-1"
+REGION="us-east-2"
 
 echo "▶ Building..."
 npm run build
