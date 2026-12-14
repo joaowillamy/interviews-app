@@ -12,10 +12,8 @@ export interface PastTenseItem {
   /** The key verb being drilled */
   verb: string
   question: string
-  /** Short answer — one sentence drill. */
+  /** Short answer — one or two sentence drill. */
   answer: string
-  /** Longer answer — ~50 words, more context and detail. */
-  answerLong?: string
 }
 
 // ─── /t/ sound ───────────────────────────────────────────────────────────────
@@ -26,8 +24,7 @@ const tGroup: PastTenseItem[] = [
     sound: '/t/',
     verb: 'helped',
     question: 'Did you help build the AI support agent?',
-    answer: 'Yes, I helped design and build it.',
-    answerLong: 'Yes, I helped design and build it from the ground up. I worked on the architecture using Amazon Bedrock, SQS, and DynamoDB, and I helped define how the agent would use RAG to retrieve business context and tool calling to take actions like generating payment links.',
+    answer: 'I helped design and build it from the ground up, using Bedrock, SQS, and DynamoDB.',
   },
   {
     id: 'past-tense-t-02',
@@ -35,8 +32,7 @@ const tGroup: PastTenseItem[] = [
     sound: '/t/',
     verb: 'shipped',
     question: 'Did you ship the MVP quickly?',
-    answer: 'Yes, we shipped it in a short timeframe.',
-    answerLong: 'Yes, we shipped it in a short timeframe. The deadline was tight, so I prioritized the core backend infrastructure first, made sure it was observable and stable in production, and then we iterated from there. It was a good exercise in making smart trade-offs under pressure.',
+    answer: 'We shipped it fast — the deadline was tight, so I focused on getting the core infrastructure stable first.',
   },
   {
     id: 'past-tense-t-03',
@@ -44,8 +40,7 @@ const tGroup: PastTenseItem[] = [
     sound: '/t/',
     verb: 'dropped',
     question: 'Did the number of support requests drop?',
-    answer: 'Yes, it dropped after we automated the workflow.',
-    answerLong: 'Yes, it dropped significantly after we automated the workflow with the AI support agent. The agent handled repetitive requests that used to require manual engineering time, so the team could focus on more complex and high-impact problems instead.',
+    answer: 'It dropped a lot once the AI agent started handling the repetitive ones automatically.',
   },
   {
     id: 'past-tense-t-04',
@@ -53,8 +48,7 @@ const tGroup: PastTenseItem[] = [
     sound: '/t/',
     verb: 'kept',
     question: 'Did you keep type safety across the form engine?',
-    answer: 'Yes, I kept it end-to-end with TypeScript.',
-    answerLong: 'Yes, I kept it end-to-end with TypeScript. The schema-driven form engine I built used TypeScript to infer types directly from the schema, so any mismatch would surface at compile time rather than at runtime. That reduced a whole category of bugs we had before.',
+    answer: 'I kept it end-to-end — TypeScript inferred the types straight from the schema, so mismatches surfaced at compile time.',
   },
   {
     id: 'past-tense-t-05',
@@ -62,8 +56,7 @@ const tGroup: PastTenseItem[] = [
     sound: '/t/',
     verb: 'worked',
     question: 'Did you work on the e-commerce platform?',
-    answer: 'Yes, I worked on it for over two years.',
-    answerLong: 'Yes, I worked on it for over two years as a Frontend Engineer. The platform operated 24/7 and served millions of users, so reliability and performance were always a concern. I worked on feature development, state management improvements, and an internal debugging tool that helped the team investigate production issues faster.',
+    answer: 'I worked on it for over two years — feature development, state management, and an internal debugging tool.',
   },
   {
     id: 'past-tense-t-06',
@@ -71,8 +64,7 @@ const tGroup: PastTenseItem[] = [
     sound: '/t/',
     verb: 'launched',
     question: 'Did you launch the new backend service on time?',
-    answer: 'Yes, I launched it under a tight deadline.',
-    answerLong: 'Yes, I launched it under a tight deadline. I was responsible for building the backend infrastructure from scratch — the API layer, database schema, and deployment pipeline. I focused on getting it production-ready from day one, with proper error handling and observability, so we could ship confidently.',
+    answer: 'I launched it under a tight deadline, with observability in place from day one.',
   },
   {
     id: 'past-tense-t-07',
@@ -80,8 +72,7 @@ const tGroup: PastTenseItem[] = [
     sound: '/t/',
     verb: 'developed',
     question: 'Did you develop features for high-scale traffic?',
-    answer: 'Yes, I developed them for millions of users.',
-    answerLong: 'Yes, I developed them for millions of users. Working at that scale meant every performance decision mattered. I had to think carefully about rendering, state updates, caching, and how the frontend interacted with backend services under heavy load.',
+    answer: 'I developed them for millions of users — at that scale, every rendering and caching decision matters.',
   },
   {
     id: 'past-tense-t-08',
@@ -89,8 +80,55 @@ const tGroup: PastTenseItem[] = [
     sound: '/t/',
     verb: 'slept',
     question: 'Did you sleep well before the production deploy?',
-    answer: 'No, I barely slept that night.',
-    answerLong: "No, I barely slept that night. It was a critical launch with a tight deadline and a lot of moving parts. I stayed up monitoring the deployment, checking logs, and making sure everything was stable. Once we confirmed it was running cleanly in production, I finally managed to get some rest.",
+    answer: 'Barely slept — I was up monitoring the deployment until everything looked clean in production.',
+  },
+  {
+    id: 'past-tense-t-09',
+    group: 't',
+    sound: '/t/',
+    verb: 'looked',
+    question: 'Did you look into the performance issue?',
+    answer: 'I looked into it and tracked down a bottleneck in the render cycle.',
+  },
+  {
+    id: 'past-tense-t-10',
+    group: 't',
+    sound: '/t/',
+    verb: 'asked',
+    question: 'Did you ask for help when you were stuck?',
+    answer: 'I asked the team — we figured it out together pretty quickly.',
+  },
+  {
+    id: 'past-tense-t-11',
+    group: 't',
+    sound: '/t/',
+    verb: 'talked',
+    question: 'Did you talk to the product team about the requirements?',
+    answer: 'I talked to them before writing a single line of code.',
+  },
+  {
+    id: 'past-tense-t-12',
+    group: 't',
+    sound: '/t/',
+    verb: 'picked',
+    question: 'Did you pick the tech stack for the new service?',
+    answer: 'I picked Node.js and PostgreSQL — the team already knew them well, so the ramp-up was fast.',
+  },
+  {
+    id: 'past-tense-t-13',
+    group: 't',
+    sound: '/t/',
+    verb: 'pushed',
+    question: 'Did you push the fix to production on the same day?',
+    answer: 'I pushed it after the full test suite passed — same day.',
+  },
+  {
+    id: 'past-tense-t-14',
+    group: 't',
+    sound: '/t/',
+    verb: 'stopped',
+    question: 'Did you stop the deploy when the error rate spiked?',
+    answer: 'I stopped it immediately and rolled back — no point pushing forward with a spike like that.',
   },
 ]
 
@@ -102,8 +140,7 @@ const dGroup: PastTenseItem[] = [
     sound: '/d/',
     verb: 'designed',
     question: 'Did you design the AI support agent?',
-    answer: 'Yes, I designed the full workflow.',
-    answerLong: 'Yes, I designed the full workflow. I was responsible for the architecture decisions — choosing which AWS services to use, how to handle asynchronous message processing with SQS, how to manage conversation history in DynamoDB with TTL, and how to integrate the RAG pipeline with Amazon Bedrock.',
+    answer: 'I designed the full workflow — service selection, async processing with SQS, and the RAG pipeline on Bedrock.',
   },
   {
     id: 'past-tense-d-02',
@@ -111,8 +148,7 @@ const dGroup: PastTenseItem[] = [
     sound: '/d/',
     verb: 'improved',
     question: 'Did you improve the metrics dashboard?',
-    answer: 'Yes, I improved its performance significantly.',
-    answerLong: 'Yes, I improved its performance significantly at Quero Educação. The dashboard was slow and had rendering bottlenecks. I profiled the component tree, reduced unnecessary re-renders, and optimized the data-fetching layer. The result was a much faster experience for the internal teams that relied on it.',
+    answer: 'I improved it significantly at Quero Educação — profiled the component tree and cut the rendering bottlenecks.',
   },
   {
     id: 'past-tense-d-03',
@@ -120,8 +156,7 @@ const dGroup: PastTenseItem[] = [
     sound: '/d/',
     verb: 'used',
     question: 'Did you use PostgreSQL in the project?',
-    answer: 'Yes, I used it as the main database.',
-    answerLong: 'Yes, I used it as the main database in several projects at iFood. I designed schemas, wrote complex queries, and worked on data consistency across services. For the AI project I also used DynamoDB for conversation history because of its TTL feature and low-latency reads at scale.',
+    answer: 'I used it as the main database across several projects at iFood.',
   },
   {
     id: 'past-tense-d-04',
@@ -129,8 +164,7 @@ const dGroup: PastTenseItem[] = [
     sound: '/d/',
     verb: 'joined',
     question: 'When did you join iFood?',
-    answer: 'I joined iFood in 2021.',
-    answerLong: 'I joined iFood in 2021 as a Frontend Software Engineer. It was a big step because iFood operates at a much larger scale than any company I had worked at before — millions of daily users and dozens of engineering teams. It pushed me to grow fast, especially in terms of system design and engineering best practices.',
+    answer: 'I joined in 2021 — it was a big jump in scale, millions of daily users across dozens of engineering teams.',
   },
   {
     id: 'past-tense-d-05',
@@ -138,8 +172,7 @@ const dGroup: PastTenseItem[] = [
     sound: '/d/',
     verb: 'centralized',
     question: 'Did you centralize the app state?',
-    answer: 'Yes, I centralized it to remove data-flow bottlenecks.',
-    answerLong: 'Yes, I centralized it to remove data-flow bottlenecks. The application had scattered state spread across many components, which made updates unpredictable and caused performance issues. I redesigned the state architecture to have a single source of truth, which made the data flow easier to reason about and the app more scalable.',
+    answer: 'I centralized it to fix scattered state that was causing unpredictable updates and performance issues.',
   },
   {
     id: 'past-tense-d-06',
@@ -147,8 +180,7 @@ const dGroup: PastTenseItem[] = [
     sound: '/d/',
     verb: 'solved',
     question: 'Did you solve the editing conflicts in real time?',
-    answer: 'Yes, I solved them with a presence architecture.',
-    answerLong: 'Yes, I solved them with a real-time presence architecture. When multiple users accessed the same resource simultaneously, we had editing conflicts and data overwrites. I designed a system that tracked active users per resource in real time and surfaced that information in the UI, preventing conflicts before they happened.',
+    answer: 'I solved them with a presence architecture that tracked active users per resource and surfaced that in the UI.',
   },
   {
     id: 'past-tense-d-07',
@@ -156,8 +188,7 @@ const dGroup: PastTenseItem[] = [
     sound: '/d/',
     verb: 'served',
     question: 'Did the platform serve millions of users?',
-    answer: 'Yes, it served them around the clock.',
-    answerLong: 'Yes, it served them around the clock, 24/7. The iFood e-commerce platform was always on, and traffic spikes during peak hours were significant. That environment taught me a lot about building resilient systems — proper error handling, observability, graceful degradation, and thinking about what happens when things go wrong.',
+    answer: 'It served them around the clock — 24/7, with significant traffic spikes during peak hours.',
   },
   {
     id: 'past-tense-d-08',
@@ -165,8 +196,7 @@ const dGroup: PastTenseItem[] = [
     sound: '/d/',
     verb: 'combined',
     question: 'Did you combine React and GraphQL at Resolvvi?',
-    answer: 'Yes, I combined them with Ruby on Rails.',
-    answerLong: 'Yes, I combined React on the frontend with Ruby on Rails on the backend at Resolvvi. It was a full-stack setup where the Rails API served both a GraphQL endpoint and REST routes. Working across the whole stack early in my career gave me a solid foundation for thinking about systems end-to-end.',
+    answer: 'I combined React on the frontend with Rails on the backend — full-stack from the start of my career.',
   },
   {
     id: 'past-tense-d-09',
@@ -174,8 +204,55 @@ const dGroup: PastTenseItem[] = [
     sound: '/d/',
     verb: 'managed',
     question: 'Did you manage the backend and frontend at the same time?',
-    answer: 'Yes, I managed both sides of the stack.',
-    answerLong: 'Yes, I managed both sides of the stack on several projects at iFood. As a Senior Full Stack Engineer I was responsible for the React frontend and the Node.js backend services simultaneously. That included designing the API contracts, keeping the data models consistent, and making sure both layers were production-ready and well-tested.',
+    answer: 'I managed both sides of the stack — React frontend and Node.js services — on several projects at iFood.',
+  },
+  {
+    id: 'past-tense-d-10',
+    group: 'd',
+    sound: '/d/',
+    verb: 'called',
+    question: 'Did you call the external API directly from the frontend?',
+    answer: 'I called it through a backend proxy to keep credentials out of the client.',
+  },
+  {
+    id: 'past-tense-d-11',
+    group: 'd',
+    sound: '/d/',
+    verb: 'learned',
+    question: 'Did you learn AWS on the job?',
+    answer: 'I learned most of it hands-on while building the AI project.',
+  },
+  {
+    id: 'past-tense-d-12',
+    group: 'd',
+    sound: '/d/',
+    verb: 'opened',
+    question: 'Did you open a pull request for every change?',
+    answer: 'I opened one for every change — small fixes included, nothing goes straight to main.',
+  },
+  {
+    id: 'past-tense-d-13',
+    group: 'd',
+    sound: '/d/',
+    verb: 'reviewed',
+    question: 'Did you review code from other engineers?',
+    answer: 'I reviewed it regularly and tried to leave feedback that was actually useful, not just approvals.',
+  },
+  {
+    id: 'past-tense-d-14',
+    group: 'd',
+    sound: '/d/',
+    verb: 'deployed',
+    question: 'Did you deploy the service using a CI/CD pipeline?',
+    answer: 'I deployed through the pipeline — no manual steps, everything automated.',
+  },
+  {
+    id: 'past-tense-d-15',
+    group: 'd',
+    sound: '/d/',
+    verb: 'failed',
+    question: 'Did any part of the system fail in production?',
+    answer: 'A few requests failed on transient errors, but the dead-letter queue caught them all.',
   },
 ]
 
@@ -187,8 +264,7 @@ const idGroup: PastTenseItem[] = [
     sound: '/ɪd/',
     verb: 'created',
     question: 'Did you create the backend from scratch?',
-    answer: 'Yes, I created it from scratch.',
-    answerLong: 'Yes, I created it from scratch under a tight deadline. I set up the API layer, designed the database schema in PostgreSQL, configured the deployment pipeline, and made sure the service had proper error handling and observability from day one so we could monitor it confidently in production.',
+    answer: 'I created the whole thing from scratch — API layer, database schema, deployment pipeline, observability.',
   },
   {
     id: 'past-tense-id-02',
@@ -196,8 +272,7 @@ const idGroup: PastTenseItem[] = [
     sound: '/ɪd/',
     verb: 'automated',
     question: 'Did you automate the support workflow?',
-    answer: 'Yes, I automated it with the AI agent.',
-    answerLong: 'Yes, I automated it with the AI agent I built on Amazon Bedrock. The agent could handle repetitive support requests end-to-end, including actions like generating payment links via tool calling. It reduced the manual work significantly and freed the engineering team to focus on higher-impact problems.',
+    answer: 'I automated it with the AI agent on Bedrock — it handled repetitive requests end-to-end, including generating payment links.',
   },
   {
     id: 'past-tense-id-03',
@@ -205,8 +280,7 @@ const idGroup: PastTenseItem[] = [
     sound: '/ɪd/',
     verb: 'integrated',
     question: 'Did you integrate a design system into the legacy app?',
-    answer: 'Yes, I integrated it at Quero Educação.',
-    answerLong: 'Yes, I integrated it at Quero Educação. The challenge was that the legacy app had its own global styles that conflicted with the design system. I isolated the styling layers by scoping CSS carefully so the design system components could coexist with the existing codebase without breaking anything.',
+    answer: 'I integrated it at Quero Educação — the tricky part was scoping the CSS so the two systems could coexist.',
   },
   {
     id: 'past-tense-id-04',
@@ -214,8 +288,7 @@ const idGroup: PastTenseItem[] = [
     sound: '/ɪd/',
     verb: 'started',
     question: 'When did you start working with TypeScript?',
-    answer: 'I started using it at Resolvvi.',
-    answerLong: 'I started using it at Resolvvi, my first job, and I never looked back. TypeScript changed how I think about code quality. Having type safety at compile time catches a whole class of bugs before they reach production, and it makes large codebases much easier to navigate and refactor with confidence.',
+    answer: 'I started at Resolvvi, my first job, and never went back to plain JS.',
   },
   {
     id: 'past-tense-id-05',
@@ -223,8 +296,7 @@ const idGroup: PastTenseItem[] = [
     sound: '/ɪd/',
     verb: 'implemented',
     question: 'Did you implement retry logic in the AI project?',
-    answer: 'Yes, I implemented it with SQS and a dead-letter queue.',
-    answerLong: 'Yes, I implemented it with SQS and a dead-letter queue. Messages that failed processing would be retried automatically up to a configured limit, and anything that still failed after all retries went to the DLQ for investigation. That made the system resilient to transient failures without losing any requests.',
+    answer: 'I implemented it with SQS and a dead-letter queue — failed messages retried automatically, and the DLQ caught anything that exhausted retries.',
   },
   {
     id: 'past-tense-id-06',
@@ -232,8 +304,7 @@ const idGroup: PastTenseItem[] = [
     sound: '/ɪd/',
     verb: 'isolated',
     question: 'Did you isolate the styling layers?',
-    answer: 'Yes, I isolated them to avoid visual conflicts.',
-    answerLong: 'Yes, I isolated them to avoid visual conflicts when integrating the design system into the legacy app. The main challenge was that both systems used global CSS selectors that clashed. I created clear boundaries between the two, using scoped styles and wrapper components, so they could coexist without affecting each other.',
+    answer: 'I isolated them so the design system and the legacy styles could coexist without clashing.',
   },
   {
     id: 'past-tense-id-07',
@@ -241,8 +312,7 @@ const idGroup: PastTenseItem[] = [
     sound: '/ɪd/',
     verb: 'presented',
     question: 'Did you present the architecture decisions to the team?',
-    answer: 'Yes, I presented the trade-offs clearly.',
-    answerLong: 'Yes, I presented the trade-offs clearly. For complex technical decisions I would put together a short document or diagram showing the options, their pros and cons, and my recommendation. I think being able to communicate architecture decisions clearly — not just implement them — is an important part of being a senior engineer.',
+    answer: 'I presented the trade-offs — options, pros and cons, and my recommendation — before we committed to anything.',
   },
   {
     id: 'past-tense-id-08',
@@ -250,8 +320,55 @@ const idGroup: PastTenseItem[] = [
     sound: '/ɪd/',
     verb: 'wanted',
     question: 'Did you want to work on backend as well?',
-    answer: 'Yes, I wanted to grow into full-stack engineering.',
-    answerLong: 'Yes, I wanted to grow into full-stack engineering deliberately. I started with a strong frontend background, but I knew that understanding the full system — backend services, databases, infrastructure — would make me a much more effective engineer. At iFood I took on backend responsibilities progressively and eventually moved into a Senior Full Stack role.',
+    answer: 'I wanted to understand the full system, so I deliberately took on backend work at iFood until it felt natural.',
+  },
+  {
+    id: 'past-tense-id-09',
+    group: 'id',
+    sound: '/ɪd/',
+    verb: 'needed',
+    question: 'Did the team need a faster feedback loop?',
+    answer: 'It needed one badly — deploys were slow and developers were losing a lot of time waiting.',
+  },
+  {
+    id: 'past-tense-id-10',
+    group: 'id',
+    sound: '/ɪd/',
+    verb: 'decided',
+    question: 'Did you decide to refactor the state management?',
+    answer: 'I decided to after the third bug caused by state scattered across unrelated components.',
+  },
+  {
+    id: 'past-tense-id-11',
+    group: 'id',
+    sound: '/ɪd/',
+    verb: 'tested',
+    question: 'Did you test the API before connecting the frontend?',
+    answer: 'I tested every endpoint manually before touching the frontend — catches issues before they compound.',
+  },
+  {
+    id: 'past-tense-id-12',
+    group: 'id',
+    sound: '/ɪd/',
+    verb: 'updated',
+    question: 'Did you update the dependencies regularly?',
+    answer: 'I updated them in batches and ran the full test suite after each one to catch regressions early.',
+  },
+  {
+    id: 'past-tense-id-13',
+    group: 'id',
+    sound: '/ɪd/',
+    verb: 'added',
+    question: 'Did you add observability to the new service?',
+    answer: 'I added structured logs and metrics from day one — I never want to be blind in production.',
+  },
+  {
+    id: 'past-tense-id-14',
+    group: 'id',
+    sound: '/ɪd/',
+    verb: 'connected',
+    question: 'Did you connect the frontend to the new API?',
+    answer: 'I connected it once the contract was locked and the TypeScript types were defined on both sides.',
   },
 ]
 
@@ -263,8 +380,7 @@ const irregularGroup: PastTenseItem[] = [
     sound: 'irregular',
     verb: 'built',
     question: 'Did you build the schema-driven form engine?',
-    answer: 'Yes, I built it to cut repetitive code.',
-    answerLong: 'Yes, I built it to cut repetitive code and enforce type safety across the application. Before it, every form was hand-coded with its own validation and state logic. The engine took a schema as input and derived the form structure, validations, and TypeScript types automatically, which saved a lot of development time.',
+    answer: 'I built it to cut the repetitive boilerplate — the engine derived form structure and TypeScript types directly from the schema.',
   },
   {
     id: 'past-tense-irr-02',
@@ -272,8 +388,7 @@ const irregularGroup: PastTenseItem[] = [
     sound: 'irregular',
     verb: 'led',
     question: 'Did you lead the real-time presence architecture?',
-    answer: 'Yes, I led the design and implementation.',
-    answerLong: 'Yes, I led the design and implementation. I was responsible for defining the approach — how to track active users per resource, how to propagate presence updates in real time, and how to surface that information in the UI without impacting performance. It was one of the more technically interesting problems I worked on at iFood.',
+    answer: 'I led the design and implementation — tracking active users per resource and surfacing it in the UI without hurting performance.',
   },
   {
     id: 'past-tense-irr-03',
@@ -281,8 +396,7 @@ const irregularGroup: PastTenseItem[] = [
     sound: 'irregular',
     verb: 'made',
     question: 'Did you make important architectural decisions?',
-    answer: 'Yes, I made several key trade-off decisions.',
-    answerLong: 'Yes, I made several key trade-off decisions throughout my career. At iFood I was involved in choices like how to handle real-time communication, which AWS services to use for the AI project, and how to structure the state architecture. Good architecture is mostly about understanding the trade-offs, not finding a perfect solution.',
+    answer: 'I made several — real-time communication strategy, AWS service selection, state architecture — good engineering is mostly about trade-offs.',
   },
   {
     id: 'past-tense-irr-04',
@@ -290,8 +404,7 @@ const irregularGroup: PastTenseItem[] = [
     sound: 'irregular',
     verb: 'wrote',
     question: 'Did you write the backend infrastructure for the new service?',
-    answer: 'Yes, I wrote it from scratch.',
-    answerLong: 'Yes, I wrote it from scratch. I set up the Node.js API, the PostgreSQL schema, the deployment configuration, and the monitoring setup. The service needed to be production-ready from day one because of the deadline, so I focused on reliability and observability first, then performance optimizations after launch.',
+    answer: 'I wrote it from scratch — Node.js API, PostgreSQL schema, deployment config, and monitoring, all production-ready from day one.',
   },
   {
     id: 'past-tense-irr-05',
@@ -299,8 +412,7 @@ const irregularGroup: PastTenseItem[] = [
     sound: 'irregular',
     verb: 'had',
     question: 'Did you have experience with AWS before the AI project?',
-    answer: 'Yes, I had worked with it at iFood.',
-    answerLong: 'Yes, I had worked with it at iFood before the AI project. I already had experience with services like Lambda, S3, and SQS. The AI project pushed me deeper into Bedrock, DynamoDB, and SNS, but having the existing AWS foundation made it easier to pick up the new services quickly.',
+    answer: 'I had worked with Lambda, S3, and SQS at iFood, so the foundation was there — Bedrock and DynamoDB were the new pieces.',
   },
   {
     id: 'past-tense-irr-06',
@@ -308,8 +420,7 @@ const irregularGroup: PastTenseItem[] = [
     sound: 'irregular',
     verb: 'ran',
     question: 'Did you run services on Kubernetes?',
-    answer: 'Yes, I ran them on Kubernetes with Docker.',
-    answerLong: 'Yes, I ran them on Kubernetes with Docker at iFood. Most backend services were containerized and deployed to a Kubernetes cluster. I worked with deployment manifests, environment configuration, and health checks. Having that infrastructure knowledge made me more confident when reasoning about how services behave in production.',
+    answer: 'I ran them on Kubernetes with Docker at iFood — manifests, health checks, environment config, the whole thing.',
   },
   {
     id: 'past-tense-irr-07',
@@ -317,8 +428,7 @@ const irregularGroup: PastTenseItem[] = [
     sound: 'irregular',
     verb: 'went',
     question: 'Did your role go beyond just writing features?',
-    answer: 'Yes, it went into architecture and technical decisions.',
-    answerLong: 'Yes, it went well beyond just writing features. As a senior engineer at iFood, I was involved in architecture discussions, code reviews, technical roadmap planning, and cross-team collaboration. I also mentored less experienced engineers and helped the team establish better engineering practices around testing and observability.',
+    answer: 'It went well beyond — architecture discussions, code reviews, roadmap planning, cross-team work, and some mentoring.',
   },
   {
     id: 'past-tense-irr-08',
@@ -326,8 +436,55 @@ const irregularGroup: PastTenseItem[] = [
     sound: 'irregular',
     verb: 'found',
     question: 'Did you find the debug tool useful for the team?',
-    answer: 'Yes, I found it reduced support requests a lot.',
-    answerLong: 'Yes, I found it reduced support requests significantly. Before the tool, engineers had to go through logs manually or rely on other teams to investigate issues. The debugging tool gave them a structured way to query relevant data and trace problems, which cut investigation time considerably and reduced the number of requests that escalated to internal support.',
+    answer: 'I found it cut investigation time significantly — engineers stopped escalating issues they could now trace themselves.',
+  },
+  {
+    id: 'past-tense-irr-09',
+    group: 'irregular',
+    sound: 'irregular',
+    verb: 'got',
+    question: 'Did you get feedback from users quickly?',
+    answer: 'I got real feedback within the first week after launch — always faster than you expect.',
+  },
+  {
+    id: 'past-tense-irr-10',
+    group: 'irregular',
+    sound: 'irregular',
+    verb: 'knew',
+    question: 'Did you know the codebase well when you joined?',
+    answer: 'I knew just enough to be dangerous — the rest I picked up fast.',
+  },
+  {
+    id: 'past-tense-irr-11',
+    group: 'irregular',
+    sound: 'irregular',
+    verb: 'took',
+    question: 'Did it take long to ramp up on the new stack?',
+    answer: 'It took a few weeks, but the core concepts transferred — the syntax was the easy part.',
+  },
+  {
+    id: 'past-tense-irr-12',
+    group: 'irregular',
+    sound: 'irregular',
+    verb: 'gave',
+    question: 'Did you give the team a walkthrough of the architecture?',
+    answer: 'I gave a short presentation before we started — shared the trade-offs and got buy-in early.',
+  },
+  {
+    id: 'past-tense-irr-13',
+    group: 'irregular',
+    sound: 'irregular',
+    verb: 'saw',
+    question: 'Did you see any issues after the first deploy?',
+    answer: 'I saw a few edge cases in the logs and patched them the same day.',
+  },
+  {
+    id: 'past-tense-irr-14',
+    group: 'irregular',
+    sound: 'irregular',
+    verb: 'thought',
+    question: 'Did you think the approach would scale?',
+    answer: 'I thought it would — and the load tests confirmed it.',
   },
 ]
 

@@ -11,7 +11,6 @@ interface Props {
 
 export function PastTenseCard({ item, n }: Props) {
   const [showAnswer, setShowAnswer] = useState(false)
-  const [longAnswer, setLongAnswer] = useState(false)
   const [recordings, setRecordings] = useState<{ q?: string; a?: string }>({})
   // Which slot is actively recording: 0 = question, 1 = answer, null = none
   const [activeSlot, setActiveSlot] = useState<0 | 1 | null>(null)
@@ -34,9 +33,6 @@ export function PastTenseCard({ item, n }: Props) {
     stop()
     setActiveSlot(null)
   }
-
-  const answerText = longAnswer && item.answerLong ? item.answerLong : item.answer
-  const answerAudioFile = longAnswer && item.answerLong ? 'answer-long' : 'answer'
 
   return (
     <div className="pt-card">
@@ -73,7 +69,7 @@ export function PastTenseCard({ item, n }: Props) {
       <div className="pt-line">
         <span className="pt-label">A</span>
         {showAnswer ? (
-          <p className="pt-text pt-answer">{answerText}</p>
+          <p className="pt-text pt-answer">{item.answer}</p>
         ) : (
           <button className="btn toggle" onClick={() => setShowAnswer(true)}>
             Mostrar resposta
@@ -82,41 +78,21 @@ export function PastTenseCard({ item, n }: Props) {
       </div>
 
       {showAnswer && (
-        <>
-          {/* Short / Long toggle */}
-          {item.answerLong && (
-            <div className="row" style={{ marginBottom: 4 }}>
-              <button
-                className={`btn${!longAnswer ? ' primary' : ''}`}
-                onClick={() => setLongAnswer(false)}
-              >
-                📝 Curta
-              </button>
-              <button
-                className={`btn${longAnswer ? ' primary' : ''}`}
-                onClick={() => setLongAnswer(true)}
-              >
-                📄 Elaborada
-              </button>
-            </div>
+        <div className="row">
+          <AudioButton src={audioUrl(item.id, 'answer')} label="Ouvir resposta" />
+          {recording && activeSlot === 1 ? (
+            <button className="btn rec" onClick={stopSlot}>⏺ Parar</button>
+          ) : (
+            <button
+              className="btn"
+              disabled={recording && activeSlot !== 1}
+              onClick={() => startSlot(1)}
+            >
+              🎙 {recordings.a ? 'Regravar A' : 'Gravar resposta'}
+            </button>
           )}
-
-          <div className="row">
-            <AudioButton src={audioUrl(item.id, answerAudioFile)} label="Ouvir resposta" />
-            {recording && activeSlot === 1 ? (
-              <button className="btn rec" onClick={stopSlot}>⏺ Parar</button>
-            ) : (
-              <button
-                className="btn"
-                disabled={recording && activeSlot !== 1}
-                onClick={() => startSlot(1)}
-              >
-                🎙 {recordings.a ? 'Regravar A' : 'Gravar resposta'}
-              </button>
-            )}
-            {recordings.a && <AudioButton src={recordings.a} label="Minha voz (A)" />}
-          </div>
-        </>
+          {recordings.a && <AudioButton src={recordings.a} label="Minha voz (A)" />}
+        </div>
       )}
 
       {error && <p className="error">{error}</p>}
