@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useRecorder } from '../useRecorder'
 import { AudioButton } from './AudioButton'
+import { SpeechButton } from './SpeechButton'
 import type { ThereIsItem } from '../data/thereIs'
 
 interface Props {
@@ -56,6 +57,7 @@ export function ThereIsCard({ item, n }: Props) {
 
       {/* Record your attempt */}
       <div className="row">
+        <SpeechButton text={isSpeakItem ? item.question : item.prompt} label="Ouvir" />
         {recording && activeSlot === 0 ? (
           <button className="btn rec" onClick={stopSlot}>⏺ Parar</button>
         ) : (
@@ -92,6 +94,7 @@ export function ThereIsCard({ item, n }: Props) {
       {/* Record the model answer */}
       {showAnswer && (
         <div className="row">
+          <SpeechButton text={item.answer} label="Ouvir resposta" />
           {recording && activeSlot === 1 ? (
             <button className="btn rec" onClick={stopSlot}>⏺ Parar</button>
           ) : (

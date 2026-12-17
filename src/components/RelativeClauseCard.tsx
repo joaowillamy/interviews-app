@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useRecorder } from '../useRecorder'
 import { AudioButton } from './AudioButton'
+import { SpeechButton } from './SpeechButton'
 import type { RCItem } from '../data/relativeClauses'
 
 interface Props {
@@ -60,6 +61,7 @@ export function RelativeClauseCard({ item, n }: Props) {
 
       {/* Record attempt */}
       <div className="row">
+        <SpeechButton text={prompt} label="Ouvir" />
         {recording && activeSlot === 0 ? (
           <button className="btn rec" onClick={stopSlot}>⏺ Parar</button>
         ) : (
@@ -103,6 +105,7 @@ export function RelativeClauseCard({ item, n }: Props) {
       {/* Record model answer after reveal */}
       {showAnswer && (
         <div className="row">
+          <SpeechButton text={item.answer} label="Ouvir resposta" />
           {recording && activeSlot === 1 ? (
             <button className="btn rec" onClick={stopSlot}>⏺ Parar</button>
           ) : (
