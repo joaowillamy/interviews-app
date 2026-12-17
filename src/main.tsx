@@ -5,6 +5,8 @@ import './index.css'
 import App from './App.tsx'
 import HomePage from './pages/HomePage.tsx'
 import PastTensePage from './pages/PastTensePage.tsx'
+import ThereIsPage from './pages/ThereIsPage.tsx'
+import RelativeClausesPage from './pages/RelativeClausesPage.tsx'
 
 const router = createBrowserRouter([
   {
@@ -13,6 +15,8 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
       { path: 'past-tense', element: <PastTensePage /> },
+      { path: 'there-is', element: <ThereIsPage /> },
+      { path: 'relative-clauses', element: <RelativeClausesPage /> },
     ],
   },
 ])

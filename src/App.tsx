@@ -32,6 +32,18 @@ export default function App() {
           >
             🗣 Past Tense
           </NavLink>
+          <NavLink
+            to="/there-is"
+            className={({ isActive }) => `tab${isActive ? ' active' : ''}`}
+          >
+            📍 There is/are
+          </NavLink>
+          <NavLink
+            to="/relative-clauses"
+            className={({ isActive }) => `tab${isActive ? ' active' : ''}`}
+          >
+            🔗 Who/That/Which
+          </NavLink>
         </div>
         <button
           className="btn"
